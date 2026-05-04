@@ -1,0 +1,28 @@
+Robot Framework Requests (robotframework-requests)
+A Robot Framework library used for API testing. It wraps Python’s requests module and
+provides keywords like GET, POST, PUT, DELETE, session handling, headers, authentication,
+and response validation for REST API automation.
+
+Robot Framework JSONLibrary (robotframework-jsonlibrary)
+A Robot Framework library for working with JSON data. Used to parse, query, update, validate,
+and extract values from JSON responses using JSONPath expressions. Common in API testing when
+handling response bodies.
+
+jsonschema (jsonschema)
+A Python library used to validate JSON data against a predefined JSON Schema.
+Helps ensure API responses or JSON files follow the expected structure, required fields, data types,
+enums, formats, etc. Commonly used for strict contract validation in API testing.
+
+Base_url + endpoint = request url
+
+Get request:    Takes the whole request url as an argument
+GET on session:    Takes the endpoint as an argument, the base_url is already defined in the session
+verify=True/False:    Whether to verify SSL certificates for HTTPS requests. True by default,
+                      set to False to disable verification from server (not recommended for production).
+
+Suite variables:    Variables defined at the suite level, accessible to all test cases within that suite.
+                    Useful for shared data like base URLs, credentials, or common parameters.
+
+By ID is path parameter, By question mark is query parameter.
+Path parameters are part of the URL path, while query parameters are appended to the URL after a
+question mark and are used to filter or modify the request.

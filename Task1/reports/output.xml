@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.5 on win32)" generated="2026-05-04T10:46:28.716167" rpa="false" schemaversion="5">
+<suite id="s1" name="Shopper Cart" source="C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\API\Shopper_Cart.robot">
+<test id="s1-t1" name="Get All Product from Cart" line="9">
+<kw name="Get Bearer Token" owner="Bearer_Token" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:29.045120" level="INFO">Creating Session using : alias=auth_session, url=https://www.shoppersstack.com/shopping, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>auth_session</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-04T10:46:29.045120" elapsed="0.000999"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:29.047119" level="INFO">${payload} = {'email': 'majej@gmail.com', 'password': '********', 'role': 'SHOPPER'}</msg>
+<var>${payload}</var>
+<arg>email=${USER_EMAIL}</arg>
+<arg>password=${USER_PASSWORD}</arg>
+<arg>role=${USER_ROLE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.046119" elapsed="0.001000"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:29.807326" level="INFO">POST Request : url=https://www.shoppersstack.com/shopping/users/login 
+ path_url=/shopping/users/login 
+ headers={'User-Agent': 'python-requests/2.33.1', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '71', 'Content-Type': 'application/json'} 
+ body=b'{"email": "majej@gmail.com", "password": "********", "role": "SHOPPER"}' 
+ </msg>
+<msg time="2026-05-04T10:46:29.808324" level="INFO">POST Response : url=https://www.shoppersstack.com/shopping/users/login 
+ status=200, reason= 
+ headers={'Server': 'nginx', 'Date': 'Mon, 04 May 2026 05:16:29 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Vary': 'Accept-Encoding, Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '1; mode=block', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0', 'X-Frame-Options': 'DENY', 'Content-Encoding': 'gzip'} 
+ body={"statusCode":200,"message":"OK","data":{"userId":384575,"email":"majej@gmail.com","role":"SHOPPER","status":"ACTIVE","createdDateTime":null,"firstName":"firstname","lastName":"lastname","city":"jaipur","state":"rajasthan","country":"india","zoneId":"ALPHA","imageId":null,"jwtToken":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc4OSwiaWF0IjoxNzc3ODcxNzg5fQ.bUC6ga7EZhFt1QAeZ_IWjnHm_9BWAplbYr503nSkTKE"}} 
+ </msg>
+<msg time="2026-05-04T10:46:29.808324" level="INFO">C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\.venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.shoppersstack.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-04T10:46:29.809314" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>auth_session</arg>
+<arg>/users/login</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.047119" elapsed="0.762195"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-04T10:46:29.810328" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.809314" elapsed="0.001014"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:29.811306" level="INFO">${body} = {'statusCode': 200, 'message': 'OK', 'data': {'userId': 384575, 'email': 'majej@gmail.com', 'role': 'SHOPPER', 'status': 'ACTIVE', 'createdDateTime': None, 'firstName': 'firstname', 'lastName': 'lastn...</msg>
+<var>${body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.810328" elapsed="0.000978"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:29.812307" level="INFO">${token} = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc4OSwiaWF0IjoxNzc3ODcxNzg5fQ.bUC6ga7EZhFt1QAeZ_IWjnHm_9BWAplbYr503nSkTKE</msg>
+<var>${token}</var>
+<arg>${body}[data]</arg>
+<arg>jwtToken</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.812307" elapsed="0.000000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:29.812993" level="INFO">${user_id} = 384575</msg>
+<var>${user_id}</var>
+<arg>${body}[data]</arg>
+<arg>userId</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.812307" elapsed="0.000686"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:29.813310" level="INFO">${token} = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc4OSwiaWF0IjoxNzc3ODcxNzg5fQ.bUC6ga7EZhFt1QAeZ_IWjnHm_9BWAplbYr503nSkTKE</msg>
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.812993" elapsed="0.000317"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:29.814311" level="INFO">${SHOPPER_ID} = 384575</msg>
+<arg>${SHOPPER_ID}</arg>
+<arg>${user_id}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.813310" elapsed="0.001001"/>
+</kw>
+<status status="PASS" start="2026-05-04T10:46:29.044121" elapsed="0.770190"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:29.815465" level="INFO">Creating Session using : alias=shopper_session, url=https://www.shoppersstack.com/shopping, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>shopper_session</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-04T10:46:29.815465" elapsed="0.001025"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:29.817616" level="INFO">${header} = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc4OSwiaWF0IjoxNzc3ODcxNzg5fQ.bUC6ga7EZhFt1QAeZ_IWjnHm_9BWAplbYr503nSkTKE'}</msg>
+<var>${header}</var>
+<arg>Authorization=Bearer ${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.816490" elapsed="0.001126"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:30.434336" level="INFO">GET Request : url=https://www.shoppersstack.com/shopping/shoppers/384575/carts 
+ path_url=/shopping/shoppers/384575/carts 
+ headers={'User-Agent': 'python-requests/2.33.1', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc4OSwiaWF0IjoxNzc3ODcxNzg5fQ.bUC6ga7EZhFt1QAeZ_IWjnHm_9BWAplbYr503nSkTKE'} 
+ body=None 
+ </msg>
+<msg time="2026-05-04T10:46:30.434336" level="INFO">GET Response : url=https://www.shoppersstack.com/shopping/shoppers/384575/carts 
+ status=200, reason= 
+ headers={'Server': 'nginx', 'Date': 'Mon, 04 May 2026 05:16:29 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Vary': 'Accept-Encoding, Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '1; mode=block', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0', 'X-Frame-Options': 'DENY', 'Content-Encoding': 'gzip'} 
+ body={"statusCode":200,"message":"Success","data":[{"itemId":505964,"productId":79,"quantity":1,"productName":"Oneplus buds","imageLink":"https://m.media-amazon.com/images/I/512ch1TdARL._AC_UY218_.jpg","price":0.0,"productLink":"/products/79"},{"itemId":505990,"productId":80,"quantity":1,"productName":"Samsung Galaxy S23 Ultra 5G (Phantom Black, 12GB, 256GB Storage)","imageLink":"https://m.media-amazon.com/images/I/61imYpK33qL._AC_UY327_FMwebp_QL65_.jpg","price":0.0,"productLink":"/products/80"},{"itemId":506020,"productId":81,"quantity":2,"productName":"tshirts","imageLink":"https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/999e75a7-dac2-47cf-a205-835b9bb18478._CR0,0,1200,628_SX430_QL70_.jpg","price":0.0,"productLink":"/products/81"},{"itemId":506022,"productId":82,"quantity":2,"productName":"nike shues","imageLink":"https://m.media-amazon.com/images/I/71uXQOHweEL._AC_UL400_.jpg","price":0.0,"productLink":"/products/82"}]} 
+ </msg>
+<msg time="2026-05-04T10:46:30.434336" level="INFO">C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\.venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.shoppersstack.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-04T10:46:30.435340" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>shopper_session</arg>
+<arg>/shoppers/${SHOPPER_ID}/carts</arg>
+<arg>headers=${header}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-04T10:46:29.817616" elapsed="0.617724"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:30.436323" level="INFO">${body} = {'statusCode': 200, 'message': 'Success', 'data': [{'itemId': 505964, 'productId': 79, 'quantity': 1, 'productName': 'Oneplus buds', 'imageLink': 'https://m.media-amazon.com/images/I/512ch1TdARL._AC_U...</msg>
+<var>${body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-04T10:46:30.435340" elapsed="0.000983"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${body}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-04T10:46:30.437341" elapsed="0.000975"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-04T10:46:30.439313" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-04T10:46:30.438316" elapsed="0.000997"/>
+</kw>
+<doc>Get all the products from cart</doc>
+<status status="PASS" start="2026-05-04T10:46:29.043139" elapsed="1.396889"/>
+</test>
+<test id="s1-t2" name="Add Product to Cart" line="21">
+<kw name="Get Bearer Token" owner="Bearer_Token" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:30.442039" level="INFO">Creating Session using : alias=auth_session, url=https://www.shoppersstack.com/shopping, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>auth_session</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-04T10:46:30.442039" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:30.443039" level="INFO">${payload} = {'email': 'majej@gmail.com', 'password': '********', 'role': 'SHOPPER'}</msg>
+<var>${payload}</var>
+<arg>email=${USER_EMAIL}</arg>
+<arg>password=${USER_PASSWORD}</arg>
+<arg>role=${USER_ROLE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:30.442039" elapsed="0.001000"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:31.198410" level="INFO">POST Request : url=https://www.shoppersstack.com/shopping/users/login 
+ path_url=/shopping/users/login 
+ headers={'User-Agent': 'python-requests/2.33.1', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '71', 'Content-Type': 'application/json'} 
+ body=b'{"email": "majej@gmail.com", "password": "********", "role": "SHOPPER"}' 
+ </msg>
+<msg time="2026-05-04T10:46:31.198410" level="INFO">POST Response : url=https://www.shoppersstack.com/shopping/users/login 
+ status=200, reason= 
+ headers={'Server': 'nginx', 'Date': 'Mon, 04 May 2026 05:16:30 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Vary': 'Accept-Encoding, Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '1; mode=block', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0', 'X-Frame-Options': 'DENY', 'Content-Encoding': 'gzip'} 
+ body={"statusCode":200,"message":"OK","data":{"userId":384575,"email":"majej@gmail.com","role":"SHOPPER","status":"ACTIVE","createdDateTime":null,"firstName":"firstname","lastName":"lastname","city":"jaipur","state":"rajasthan","country":"india","zoneId":"ALPHA","imageId":null,"jwtToken":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MCwiaWF0IjoxNzc3ODcxNzkwfQ.FMVPCAyuqi99OmWBwa3z5CBT_V229nRg6Oa5ghmVUwI"}} 
+ </msg>
+<msg time="2026-05-04T10:46:31.198410" level="INFO">C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\.venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.shoppersstack.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-04T10:46:31.199409" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>auth_session</arg>
+<arg>/users/login</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-04T10:46:30.443039" elapsed="0.756370"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.200410" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.199409" elapsed="0.001001"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.201410" level="INFO">${body} = {'statusCode': 200, 'message': 'OK', 'data': {'userId': 384575, 'email': 'majej@gmail.com', 'role': 'SHOPPER', 'status': 'ACTIVE', 'createdDateTime': None, 'firstName': 'firstname', 'lastName': 'lastn...</msg>
+<var>${body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.200410" elapsed="0.001000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:31.202410" level="INFO">${token} = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MCwiaWF0IjoxNzc3ODcxNzkwfQ.FMVPCAyuqi99OmWBwa3z5CBT_V229nRg6Oa5ghmVUwI</msg>
+<var>${token}</var>
+<arg>${body}[data]</arg>
+<arg>jwtToken</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.201410" elapsed="0.001000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:31.202410" level="INFO">${user_id} = 384575</msg>
+<var>${user_id}</var>
+<arg>${body}[data]</arg>
+<arg>userId</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.202410" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.203410" level="INFO">${token} = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MCwiaWF0IjoxNzc3ODcxNzkwfQ.FMVPCAyuqi99OmWBwa3z5CBT_V229nRg6Oa5ghmVUwI</msg>
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.203410" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.204406" level="INFO">${SHOPPER_ID} = 384575</msg>
+<arg>${SHOPPER_ID}</arg>
+<arg>${user_id}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.203410" elapsed="0.000996"/>
+</kw>
+<status status="PASS" start="2026-05-04T10:46:30.441040" elapsed="0.763366"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:31.204926" level="INFO">Creating Session using : alias=shopper_session, url=https://www.shoppersstack.com/shopping, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>shopper_session</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-04T10:46:31.204926" elapsed="0.001013"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.206937" level="INFO">${header} = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MCwiaWF0IjoxNzc3ODcxNzkwfQ.FMVPCAyuqi99OmWBwa3z5CBT_V229nRg6Oa5ghmVUwI'}</msg>
+<var>${header}</var>
+<arg>Authorization=Bearer ${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.206937" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.207945" level="INFO">${payload} = {'productId': '83', 'quantity': '1'}</msg>
+<var>${payload}</var>
+<arg>productId=83</arg>
+<arg>quantity=1</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.207945" elapsed="0.000000"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:31.847008" level="INFO">POST Request : url=https://www.shoppersstack.com/shopping/shoppers/384575/carts 
+ path_url=/shopping/shoppers/384575/carts 
+ headers={'User-Agent': 'python-requests/2.33.1', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MCwiaWF0IjoxNzc3ODcxNzkwfQ.FMVPCAyuqi99OmWBwa3z5CBT_V229nRg6Oa5ghmVUwI', 'Content-Length': '36', 'Content-Type': 'application/json'} 
+ body=b'{"productId": "83", "quantity": "1"}' 
+ </msg>
+<msg time="2026-05-04T10:46:31.847008" level="INFO">POST Response : url=https://www.shoppersstack.com/shopping/shoppers/384575/carts 
+ status=201, reason= 
+ headers={'Server': 'nginx', 'Date': 'Mon, 04 May 2026 05:16:31 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Vary': 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '1; mode=block', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0', 'X-Frame-Options': 'DENY'} 
+ body={"statusCode":201,"message":"Created","data":{"itemId":506026,"productId":83,"quantity":1,"productName":"mi note 12 pro","imageLink":"https://m.media-amazon.com/images/I/51e9JczbZmL._AC_UY218_.jpg","price":0.0,"productLink":"/products/83"}} 
+ </msg>
+<msg time="2026-05-04T10:46:31.848010" level="INFO">C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\.venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.shoppersstack.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-04T10:46:31.848010" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<var>${response}</var>
+<arg>shopper_session</arg>
+<arg>/shoppers/${SHOPPER_ID}/carts</arg>
+<arg>headers=${header}</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.208942" elapsed="0.639068"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.850011" level="INFO">${body} = {'statusCode': 201, 'message': 'Created', 'data': {'itemId': 506026, 'productId': 83, 'quantity': 1, 'productName': 'mi note 12 pro', 'imageLink': 'https://m.media-amazon.com/images/I/51e9JczbZmL._AC_...</msg>
+<var>${body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.849031" elapsed="0.000980"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:31.852005" level="INFO">${PRODUCT_ID} = 83</msg>
+<var>${PRODUCT_ID}</var>
+<arg>${body}[data]</arg>
+<arg>productId</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.850995" elapsed="0.001010"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:31.852983" level="INFO">${data} = {'itemId': 506026, 'productId': 83, 'quantity': 1, 'productName': 'mi note 12 pro', 'imageLink': 'https://m.media-amazon.com/images/I/51e9JczbZmL._AC_UY218_.jpg', 'price': 0.0, 'productLink': '/produc...</msg>
+<var>${data}</var>
+<arg>${body}</arg>
+<arg>data</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.852005" elapsed="0.000978"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:31.852983" level="INFO">${ITEM_ID} = 506026</msg>
+<var>${ITEM_ID}</var>
+<arg>${data}</arg>
+<arg>itemId</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.852983" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.853982" level="INFO">${ITEM_ID} = 506026</msg>
+<arg>${ITEM_ID}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.853982" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.854982" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>201</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.854982" elapsed="0.001000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response.text}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.855982" elapsed="0.001000"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${body}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.856982" elapsed="0.001000"/>
+</kw>
+<doc>Add a product to cart</doc>
+<status status="PASS" start="2026-05-04T10:46:30.441040" elapsed="1.417942"/>
+</test>
+<test id="s1-t3" name="Update Product in Cart" line="42">
+<kw name="Get Bearer Token" owner="Bearer_Token" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:31.860982" level="INFO">Creating Session using : alias=auth_session, url=https://www.shoppersstack.com/shopping, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>auth_session</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-04T10:46:31.859982" elapsed="0.001000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:31.860982" level="INFO">${payload} = {'email': 'majej@gmail.com', 'password': '********', 'role': 'SHOPPER'}</msg>
+<var>${payload}</var>
+<arg>email=${USER_EMAIL}</arg>
+<arg>password=${USER_PASSWORD}</arg>
+<arg>role=${USER_ROLE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.860982" elapsed="0.000000"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:32.601222" level="INFO">POST Request : url=https://www.shoppersstack.com/shopping/users/login 
+ path_url=/shopping/users/login 
+ headers={'User-Agent': 'python-requests/2.33.1', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '71', 'Content-Type': 'application/json'} 
+ body=b'{"email": "majej@gmail.com", "password": "********", "role": "SHOPPER"}' 
+ </msg>
+<msg time="2026-05-04T10:46:32.602210" level="INFO">POST Response : url=https://www.shoppersstack.com/shopping/users/login 
+ status=200, reason= 
+ headers={'Server': 'nginx', 'Date': 'Mon, 04 May 2026 05:16:32 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Vary': 'Accept-Encoding, Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '1; mode=block', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0', 'X-Frame-Options': 'DENY', 'Content-Encoding': 'gzip'} 
+ body={"statusCode":200,"message":"OK","data":{"userId":384575,"email":"majej@gmail.com","role":"SHOPPER","status":"ACTIVE","createdDateTime":null,"firstName":"firstname","lastName":"lastname","city":"jaipur","state":"rajasthan","country":"india","zoneId":"ALPHA","imageId":null,"jwtToken":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MiwiaWF0IjoxNzc3ODcxNzkyfQ.80mIdf59Ufbs8LK7uPxXzoIpL3KqweSTkbsy5AICVo4"}} 
+ </msg>
+<msg time="2026-05-04T10:46:32.602210" level="INFO">C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\.venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.shoppersstack.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-04T10:46:32.602210" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>auth_session</arg>
+<arg>/users/login</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-04T10:46:31.860982" elapsed="0.741228"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-04T10:46:32.604209" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-04T10:46:32.603209" elapsed="0.001000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:32.605209" level="INFO">${body} = {'statusCode': 200, 'message': 'OK', 'data': {'userId': 384575, 'email': 'majej@gmail.com', 'role': 'SHOPPER', 'status': 'ACTIVE', 'createdDateTime': None, 'firstName': 'firstname', 'lastName': 'lastn...</msg>
+<var>${body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-04T10:46:32.604209" elapsed="0.001000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:32.605209" level="INFO">${token} = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MiwiaWF0IjoxNzc3ODcxNzkyfQ.80mIdf59Ufbs8LK7uPxXzoIpL3KqweSTkbsy5AICVo4</msg>
+<var>${token}</var>
+<arg>${body}[data]</arg>
+<arg>jwtToken</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:32.605209" elapsed="0.000000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:32.606213" level="INFO">${user_id} = 384575</msg>
+<var>${user_id}</var>
+<arg>${body}[data]</arg>
+<arg>userId</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:32.605209" elapsed="0.001004"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:32.606213" level="INFO">${token} = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MiwiaWF0IjoxNzc3ODcxNzkyfQ.80mIdf59Ufbs8LK7uPxXzoIpL3KqweSTkbsy5AICVo4</msg>
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-05-04T10:46:32.606213" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:32.607213" level="INFO">${SHOPPER_ID} = 384575</msg>
+<arg>${SHOPPER_ID}</arg>
+<arg>${user_id}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-05-04T10:46:32.606213" elapsed="0.001000"/>
+</kw>
+<status status="PASS" start="2026-05-04T10:46:31.859982" elapsed="0.747231"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:32.608851" level="INFO">Creating Session using : alias=shopper_session, url=https://www.shoppersstack.com/shopping, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>shopper_session</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-04T10:46:32.607837" elapsed="0.001014"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:32.609849" level="INFO">${header} = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MiwiaWF0IjoxNzc3ODcxNzkyfQ.80mIdf59Ufbs8LK7uPxXzoIpL3KqweSTkbsy5AICVo4'}</msg>
+<var>${header}</var>
+<arg>Authorization=Bearer ${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:32.608851" elapsed="0.000998"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:32.610408" level="INFO">${payload} = {'quantity': '2'}</msg>
+<var>${payload}</var>
+<arg>quantity=2</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:32.610408" elapsed="0.000000"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:33.225417" level="INFO">PUT Request : url=https://www.shoppersstack.com/shopping/shoppers/384575/carts/506026 
+ path_url=/shopping/shoppers/384575/carts/506026 
+ headers={'User-Agent': 'python-requests/2.33.1', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MiwiaWF0IjoxNzc3ODcxNzkyfQ.80mIdf59Ufbs8LK7uPxXzoIpL3KqweSTkbsy5AICVo4', 'Content-Length': '17', 'Content-Type': 'application/json'} 
+ body=b'{"quantity": "2"}' 
+ </msg>
+<msg time="2026-05-04T10:46:33.225417" level="INFO">PUT Response : url=https://www.shoppersstack.com/shopping/shoppers/384575/carts/506026 
+ status=200, reason= 
+ headers={'Server': 'nginx', 'Date': 'Mon, 04 May 2026 05:16:32 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Vary': 'Accept-Encoding, Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '1; mode=block', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0', 'X-Frame-Options': 'DENY', 'Content-Encoding': 'gzip'} 
+ body={"statusCode":200,"message":"Data Updated","data":{"itemId":506026,"productId":83,"quantity":2,"productName":"mi note 12 pro","imageLink":"https://m.media-amazon.com/images/I/51e9JczbZmL._AC_UY218_.jpg","price":0.0,"productLink":"/products/83"}} 
+ </msg>
+<msg time="2026-05-04T10:46:33.225417" level="INFO">C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\.venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.shoppersstack.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-04T10:46:33.225417" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>shopper_session</arg>
+<arg>/shoppers/${SHOPPER_ID}/carts/${ITEM_ID}</arg>
+<arg>headers=${header}</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-04T10:46:32.611917" elapsed="0.613500"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-04T10:46:33.227414" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-04T10:46:33.226416" elapsed="0.000998"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response.text}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-04T10:46:33.227414" elapsed="0.001000"/>
+</kw>
+<doc>Update the quantity of a product in cart</doc>
+<status status="PASS" start="2026-05-04T10:46:31.858982" elapsed="1.370432"/>
+</test>
+<test id="s1-t4" name="Delete Product from Cart" line="54">
+<kw name="Get Bearer Token" owner="Bearer_Token" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:33.231463" level="INFO">Creating Session using : alias=auth_session, url=https://www.shoppersstack.com/shopping, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>auth_session</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-04T10:46:33.230467" elapsed="0.000996"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:33.232462" level="INFO">${payload} = {'email': 'majej@gmail.com', 'password': '********', 'role': 'SHOPPER'}</msg>
+<var>${payload}</var>
+<arg>email=${USER_EMAIL}</arg>
+<arg>password=${USER_PASSWORD}</arg>
+<arg>role=${USER_ROLE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:33.231463" elapsed="0.000999"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:34.009123" level="INFO">POST Request : url=https://www.shoppersstack.com/shopping/users/login 
+ path_url=/shopping/users/login 
+ headers={'User-Agent': 'python-requests/2.33.1', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '71', 'Content-Type': 'application/json'} 
+ body=b'{"email": "majej@gmail.com", "password": "********", "role": "SHOPPER"}' 
+ </msg>
+<msg time="2026-05-04T10:46:34.010116" level="INFO">POST Response : url=https://www.shoppersstack.com/shopping/users/login 
+ status=200, reason= 
+ headers={'Server': 'nginx', 'Date': 'Mon, 04 May 2026 05:16:33 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Vary': 'Accept-Encoding, Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '1; mode=block', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0', 'X-Frame-Options': 'DENY', 'Content-Encoding': 'gzip'} 
+ body={"statusCode":200,"message":"OK","data":{"userId":384575,"email":"majej@gmail.com","role":"SHOPPER","status":"ACTIVE","createdDateTime":null,"firstName":"firstname","lastName":"lastname","city":"jaipur","state":"rajasthan","country":"india","zoneId":"ALPHA","imageId":null,"jwtToken":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MywiaWF0IjoxNzc3ODcxNzkzfQ.YgNZaXrBtBiCv-NkCHrjUxhQhC2rsBPOfq8iqv0fV4I"}} 
+ </msg>
+<msg time="2026-05-04T10:46:34.010116" level="INFO">C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\.venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.shoppersstack.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-04T10:46:34.010116" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>auth_session</arg>
+<arg>/users/login</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-04T10:46:33.232462" elapsed="0.777654"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-04T10:46:34.011114" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-04T10:46:34.011114" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:34.012114" level="INFO">${body} = {'statusCode': 200, 'message': 'OK', 'data': {'userId': 384575, 'email': 'majej@gmail.com', 'role': 'SHOPPER', 'status': 'ACTIVE', 'createdDateTime': None, 'firstName': 'firstname', 'lastName': 'lastn...</msg>
+<var>${body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-04T10:46:34.012114" elapsed="0.001000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:34.013114" level="INFO">${token} = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MywiaWF0IjoxNzc3ODcxNzkzfQ.YgNZaXrBtBiCv-NkCHrjUxhQhC2rsBPOfq8iqv0fV4I</msg>
+<var>${token}</var>
+<arg>${body}[data]</arg>
+<arg>jwtToken</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:34.013114" elapsed="0.000000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-05-04T10:46:34.014114" level="INFO">${user_id} = 384575</msg>
+<var>${user_id}</var>
+<arg>${body}[data]</arg>
+<arg>userId</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2026-05-04T10:46:34.013114" elapsed="0.001000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:34.014114" level="INFO">${token} = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MywiaWF0IjoxNzc3ODcxNzkzfQ.YgNZaXrBtBiCv-NkCHrjUxhQhC2rsBPOfq8iqv0fV4I</msg>
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-05-04T10:46:34.014114" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-05-04T10:46:34.015114" level="INFO">${SHOPPER_ID} = 384575</msg>
+<arg>${SHOPPER_ID}</arg>
+<arg>${user_id}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-05-04T10:46:34.014114" elapsed="0.001000"/>
+</kw>
+<status status="PASS" start="2026-05-04T10:46:33.230467" elapsed="0.784647"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:34.016019" level="INFO">Creating Session using : alias=shopper_session, url=https://www.shoppersstack.com/shopping, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>shopper_session</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-04T10:46:34.016019" elapsed="0.001038"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-04T10:46:34.017567" level="INFO">${header} = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MywiaWF0IjoxNzc3ODcxNzkzfQ.YgNZaXrBtBiCv-NkCHrjUxhQhC2rsBPOfq8iqv0fV4I'}</msg>
+<var>${header}</var>
+<arg>Authorization=Bearer ${token}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-04T10:46:34.017567" elapsed="0.000000"/>
+</kw>
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-05-04T10:46:34.647496" level="INFO">DELETE Request : url=https://www.shoppersstack.com/shopping/shoppers/384575/carts/83 
+ path_url=/shopping/shoppers/384575/carts/83 
+ headers={'User-Agent': 'python-requests/2.33.1', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWplakBnbWFpbC5jb20gU0hPUFBFUiIsImV4cCI6MTc3NzkwNzc5MywiaWF0IjoxNzc3ODcxNzkzfQ.YgNZaXrBtBiCv-NkCHrjUxhQhC2rsBPOfq8iqv0fV4I', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-05-04T10:46:34.647496" level="INFO">DELETE Response : url=https://www.shoppersstack.com/shopping/shoppers/384575/carts/83 
+ status=200, reason= 
+ headers={'Server': 'nginx', 'Date': 'Mon, 04 May 2026 05:16:34 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Vary': 'Accept-Encoding, Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '1; mode=block', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0', 'X-Frame-Options': 'DENY', 'Content-Encoding': 'gzip'} 
+ body={"statusCode":200,"message":"Success","data":[{"itemId":505964,"productId":79,"quantity":1,"productName":"Oneplus buds","imageLink":"https://m.media-amazon.com/images/I/512ch1TdARL._AC_UY218_.jpg","price":0.0,"productLink":"/products/79"},{"itemId":505990,"productId":80,"quantity":1,"productName":"Samsung Galaxy S23 Ultra 5G (Phantom Black, 12GB, 256GB Storage)","imageLink":"https://m.media-amazon.com/images/I/61imYpK33qL._AC_UY327_FMwebp_QL65_.jpg","price":0.0,"productLink":"/products/80"},{"itemId":506020,"productId":81,"quantity":2,"productName":"tshirts","imageLink":"https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/999e75a7-dac2-47cf-a205-835b9bb18478._CR0,0,1200,628_SX430_QL70_.jpg","price":0.0,"productLink":"/products/81"},{"itemId":506022,"productId":82,"quantity":2,"productName":"nike shues","imageLink":"https://m.media-amazon.com/images/I/71uXQOHweEL._AC_UL400_.jpg","price":0.0,"productLink":"/products/82"}]} 
+ </msg>
+<msg time="2026-05-04T10:46:34.647496" level="INFO">C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\.venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.shoppersstack.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-04T10:46:34.648514" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>shopper_session</arg>
+<arg>/shoppers/${SHOPPER_ID}/carts/83</arg>
+<arg>headers=${header}</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-04T10:46:34.018577" elapsed="0.629937"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-05-04T10:46:34.650505" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-05-04T10:46:34.649505" elapsed="0.001000"/>
+</kw>
+<doc>Delete a product from cart</doc>
+<status status="PASS" start="2026-05-04T10:46:33.229414" elapsed="1.421091"/>
+</test>
+<status status="PASS" start="2026-05-04T10:46:28.718157" elapsed="5.934348"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Shopper Cart" id="s1" pass="4" fail="0" skip="0">Shopper Cart</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

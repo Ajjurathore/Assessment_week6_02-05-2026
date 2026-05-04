@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.5 on win32)" generated="2026-05-02T14:13:53.572584" rpa="false" schemaversion="5">
+<suite id="s1" name="ROBOT REQUEST" source="C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST">
+<suite id="s1-s1" name="API" source="C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\API">
+<suite id="s1-s1-s1" name="Shopper Profile" source="C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\API\Shopper_Profile.robot">
+<test id="s1-s1-s1-t1" name="Shopper_login" line="9">
+<kw name="Get Bearer Token" owner="Bearer_Token" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-02T14:13:54.072704" level="INFO">Creating Session using : alias=auth_session, url=https://www.shoppersstack.com/shopping, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>auth_session</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-02T14:13:54.072704" elapsed="0.000998"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-02T14:13:54.074713" level="INFO">${payload} = {'email ': ' majej@gmail.com', 'password ': ' ********', 'role ': ' SHOPPER'}</msg>
+<var>${payload}</var>
+<arg>email = ${USER_EMAIL}</arg>
+<arg>password = ${USER_PASSWORD}</arg>
+<arg>role = ${USER_ROLE}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-02T14:13:54.073702" elapsed="0.002075"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-05-02T14:13:54.734668" level="INFO">POST Request : url=https://www.shoppersstack.com/shopping/users/login 
+ path_url=/shopping/users/login 
+ headers={'User-Agent': 'python-requests/2.33.1', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '77', 'Content-Type': 'application/json'} 
+ body=b'{"email ": " majej@gmail.com", "password ": " ********", "role ": " SHOPPER"}' 
+ </msg>
+<msg time="2026-05-02T14:13:54.735663" level="INFO">POST Response : url=https://www.shoppersstack.com/shopping/users/login 
+ status=401, reason= 
+ headers={'Server': 'nginx', 'Date': 'Sat, 02 May 2026 08:43:54 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Vary': 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '1; mode=block', 'Cache-Control': 'no-cache, no-store, max-age=0, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0', 'X-Frame-Options': 'DENY'} 
+ body={"statusCode":401,"message":"UNAUTHORIZED","data":"Given user ID or password is wrong"} 
+ </msg>
+<msg time="2026-05-02T14:13:54.735663" level="INFO">C:\Users\BHAVRAJ SAIREM\Desktop\CAPG_TRACK_COURSE\DAY_WISE\robot_capg\Robot_Req\ROBOT_REQUEST\.venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'www.shoppersstack.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-02T14:13:54.736068" level="FAIL">HTTPError: 401 Client Error:  for url: https://www.shoppersstack.com/shopping/users/login</msg>
+<var>${response}</var>
+<arg>auth_session</arg>
+<arg>/users/login</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2026-05-02T14:13:54.075777" elapsed="0.663351">HTTPError: 401 Client Error:  for url: https://www.shoppersstack.com/shopping/users/login</status>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="NOT RUN" start="2026-05-02T14:13:54.740545" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-05-02T14:13:54.740545" elapsed="0.000000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<var>${token}</var>
+<arg>${body}[data]</arg>
+<arg>jwtToken</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="NOT RUN" start="2026-05-02T14:13:54.740545" elapsed="0.000000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<var>${user_id}</var>
+<arg>${body}[data]</arg>
+<arg>userId</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="NOT RUN" start="2026-05-02T14:13:54.740545" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-05-02T14:13:54.740545" elapsed="0.000000"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${SHOPPER_ID}</arg>
+<arg>${user_id}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-05-02T14:13:54.740545" elapsed="0.000000"/>
+</kw>
+<status status="FAIL" start="2026-05-02T14:13:54.071704" elapsed="0.669874">HTTPError: 401 Client Error:  for url: https://www.shoppersstack.com/shopping/users/login</status>
+</kw>
+<status status="FAIL" start="2026-05-02T14:13:54.070315" elapsed="0.671263">Setup failed:
+HTTPError: 401 Client Error:  for url: https://www.shoppersstack.com/shopping/users/login</status>
+</test>
+<status status="FAIL" start="2026-05-02T14:13:53.674171" elapsed="1.070127"/>
+</suite>
+<status status="FAIL" start="2026-05-02T14:13:53.671409" elapsed="1.074923"/>
+</suite>
+<status status="FAIL" start="2026-05-02T14:13:53.576459" elapsed="1.171905"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="ROBOT REQUEST" id="s1" pass="0" fail="1" skip="0">ROBOT REQUEST</stat>
+<stat name="API" id="s1-s1" pass="0" fail="1" skip="0">ROBOT REQUEST.API</stat>
+<stat name="Shopper Profile" id="s1-s1-s1" pass="0" fail="1" skip="0">ROBOT REQUEST.API.Shopper Profile</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
